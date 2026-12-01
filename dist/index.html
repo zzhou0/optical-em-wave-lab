@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="基于《光学电磁理论》课程课件与笔记的持续学习、推导、练习与复习工具">
+  <title>光学电磁理论 · 波动研习台</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div><strong>波动研习台</strong><small>光学电磁理论</small></div>
+      </div>
+      <nav class="main-nav" aria-label="主导航">
+        <button class="nav-item active" data-view="overview"><span>⌂</span>今日总览</button>
+        <button class="nav-item" data-view="chapters"><span>≋</span>章节学习</button>
+        <button class="nav-item" data-view="derive"><span>∂</span>推导工作台</button>
+        <button class="nav-item" data-view="compare"><span>⇄</span>概念对比</button>
+        <button class="nav-item" data-view="practice"><span>◇</span>分层练习</button>
+        <button class="nav-item" data-view="mistakes"><span>!</span>错题记录 <b id="mistakeBadge">0</b></button>
+      </nav>
+      <div class="chapter-mini">
+        <p>传播主线</p>
+        <div id="miniChapters"></div>
+      </div>
+      <div class="sidebar-foot">
+        <span class="sync-dot"></span>
+        <div><strong>本机自动保存</strong><small>进度、错题与草稿</small></div>
+      </div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <button class="menu-button" id="menuButton" aria-label="展开导航">☰</button>
+        <div class="crumb"><span>光学电磁理论</span><b>/</b><strong id="viewTitle">今日总览</strong></div>
+        <div class="top-actions">
+          <button class="ghost" id="searchButton">⌕ <span>搜索知识点</span></button>
+          <button class="primary" data-go="derive">＋ 开始一次推导</button>
+        </div>
+      </header>
+
+      <section class="view active" id="view-overview">
+        <div class="hero">
+          <div>
+            <div class="eyebrow">CONTINUOUS STUDY SYSTEM · 基于课程资料整理</div>
+            <h1>从边界条件出发，<br>把每一种传播问题<span>真正连起来</span></h1>
+            <p>沿着“无限均匀介质 → 分层界面 → 金属 → 金属波导 → 介质波导 → 晶体”复习。每个公式都能回到符号、推导和物理图像。</p>
+            <div class="hero-actions">
+              <button class="primary large" data-go="chapters">继续上次学习</button>
+              <button class="secondary large" data-go="practice">生成今日练习</button>
+            </div>
+          </div>
+          <div class="wave-card" aria-label="传播主线示意图">
+            <div class="field-lines"><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="medium-stack"><span>n₁</span><span>n₂</span><span>n₃</span></div>
+            <div class="wave-label"><small>同一个核心问题</small><strong>场如何在材料与边界中传播？</strong></div>
+          </div>
+        </div>
+
+        <div class="metric-grid">
+          <article class="metric"><span class="metric-icon violet">✓</span><div><small>整体掌握度</small><strong id="overallProgress">0%</strong></div><div class="spark"><i></i></div></article>
+          <article class="metric"><span class="metric-icon cyan">≋</span><div><small>已学知识点</small><strong><b id="learnedCount">0</b> / <span id="topicCount">0</span></strong></div></article>
+          <article class="metric"><span class="metric-icon amber">!</span><div><small>待巩固错题</small><strong id="mistakeCount">0</strong></div><button class="text-link" data-go="mistakes">去复习</button></article>
+          <article class="metric"><span class="metric-icon green">↻</span><div><small>今日建议</small><strong id="todaySuggestion">Fresnel 系数</strong></div></article>
+        </div>
+
+        <div class="dashboard-grid">
+          <section class="panel progress-panel">
+            <div class="panel-head"><div><span class="section-kicker">LEARNING MAP</span><h2>传播主线进度</h2></div><button class="text-link" data-go="chapters">查看全部</button></div>
+            <div class="chapter-progress-list" id="overviewChapterList"></div>
+          </section>
+          <section class="panel review-panel">
+            <div class="panel-head"><div><span class="section-kicker">REVIEW QUEUE</span><h2>下一步复习</h2></div><span class="date-pill" id="todayDate"></span></div>
+            <div id="reviewQueue"></div>
+            <button class="primary full" data-go="practice">开始 10 分钟复习</button>
+          </section>
+        </div>
+
+        <section class="panel quick-formulas">
+          <div class="panel-head"><div><span class="section-kicker">FORMULA ANCHORS</span><h2>高频公式锚点</h2></div><p>先判断适用前提，再代入数值</p></div>
+          <div class="formula-strip" id="formulaStrip"></div>
+        </section>
+      </section>
+
+      <section class="view" id="view-chapters">
+        <div class="page-heading"><div><span class="section-kicker">COURSE MAP</span><h1>章节学习</h1><p>按课件脉络提炼，每个知识点都可标记掌握状态。</p></div><div class="segmented"><button class="active" data-filter="all">全部</button><button data-filter="weak">只看待巩固</button></div></div>
+        <div class="chapter-layout">
+          <div class="chapter-rail" id="chapterRail"></div>
+          <div class="chapter-content" id="chapterContent"></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-derive">
+        <div class="page-heading"><div><span class="section-kicker">DERIVATION STUDIO</span><h1>推导工作台</h1><p>粘贴公式或推导，上传图片作参考，再逐步拆解符号、数学操作与物理意义。</p></div><button class="secondary" id="loadSample">载入 Fresnel 示例</button></div>
+        <div class="derive-layout">
+          <section class="panel input-panel">
+            <div class="panel-head compact"><h2>输入材料</h2><span class="save-state" id="draftState">草稿已保存</span></div>
+            <label for="formulaInput">公式 / 推导过程 / 你的疑问</label>
+            <textarea id="formulaInput" spellcheck="false" placeholder="例如：为什么 r_p 在 Brewster 角为 0？\n或粘贴 LaTeX：r_p=(n_2 cosθ_i-n_1 cosθ_t)/(n_2 cosθ_i+n_1 cosθ_t)"></textarea>
+            <div class="upload-zone" id="uploadZone">
+              <input type="file" id="imageInput" accept="image/*" hidden>
+              <div id="uploadPrompt"><span>▧</span><strong>拖入或选择公式图片</strong><small>图片只在当前浏览器预览，不会自动上传</small></div>
+              <img id="imagePreview" alt="公式或推导图片预览" hidden>
+            </div>
+            <div class="input-options">
+              <label><span>我卡在</span><select id="stuckAt"><option>不知道从哪条定律开始</option><option>数学变形看不懂</option><option>符号和方向混乱</option><option>物理意义不清楚</option></select></label>
+              <button class="primary" id="analyzeButton">生成逐步推导</button>
+            </div>
+          </section>
+          <section class="panel result-panel">
+            <div class="panel-head compact"><h2>逐步拆解</h2><div class="step-tabs"><button class="active" data-detail="plain">直观</button><button data-detail="math">严格</button></div></div>
+            <div class="empty-state" id="deriveEmpty"><div>∿</div><h3>从一条公式开始</h3><p>系统会按“前提 → 符号 → 数学步骤 → 物理意义 → 自检”组织说明。</p></div>
+            <div id="deriveResult" hidden></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="view" id="view-compare">
+        <div class="page-heading"><div><span class="section-kicker">CONCEPT CONTRAST</span><h1>概念对比</h1><p>把容易混淆的定义放在同一坐标系里看。</p></div><select id="compareSelect"><option value="polarization">s / p 与 TE / TM</option><option value="boundary">边界条件</option><option value="velocity">相速度 / 群速度 / 能流</option><option value="waveguide">金属波导 / 介质波导</option><option value="crystal">o 光 / e 光</option></select></div>
+        <div class="compare-cards" id="compareCards"></div>
+        <section class="panel compare-table-wrap"><div class="panel-head"><div><span class="section-kicker">SIDE BY SIDE</span><h2 id="compareTableTitle">概念对照表</h2></div></div><div class="table-scroll"><table id="compareTable"></table></div></section>
+      </section>
+
+      <section class="view" id="view-practice">
+        <div class="page-heading"><div><span class="section-kicker">ADAPTIVE PRACTICE</span><h1>分层练习</h1><p>练的不只是答案：每题都给出判据、步骤、自检和易错原因。</p></div><button class="secondary" id="resetPractice">换一组</button></div>
+        <section class="practice-config panel">
+          <label>章节<select id="practiceChapter"></select></label>
+          <label>难度<select id="practiceLevel"><option value="foundation">基础辨析</option><option value="derivation">推导应用</option><option value="exam">综合考试</option></select></label>
+          <label>题量<select id="practiceCount"><option>3</option><option selected>5</option><option>8</option></select></label>
+          <button class="primary" id="generatePractice">生成练习</button>
+        </section>
+        <div class="practice-layout"><section id="questionList"></section><aside class="panel practice-aside"><span class="section-kicker">REVIEW CHECKLIST</span><h2>本轮检查</h2><ul id="reviewChecklist"></ul><div class="score-ring"><span id="practiceDone">0</span><small>已完成</small></div></aside></div>
+      </section>
+
+      <section class="view" id="view-mistakes">
+        <div class="page-heading"><div><span class="section-kicker">MISTAKE JOURNAL</span><h1>错题记录</h1><p>保留“为什么错”，比只保留正确答案更重要。</p></div><button class="secondary" id="exportData">导出学习数据</button></div>
+        <div class="mistake-summary" id="mistakeSummary"></div>
+        <div id="mistakeList"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal" id="searchModal" hidden>
+    <div class="modal-card"><div class="modal-head"><strong>搜索课程知识点</strong><button id="closeSearch">×</button></div><input id="searchInput" placeholder="输入：全反射、TE10、走离角……" autofocus><div id="searchResults"></div></div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
